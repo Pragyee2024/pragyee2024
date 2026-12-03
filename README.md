@@ -47,12 +47,6 @@
 </p>
 
 
-### 📈 Contribution Graph
-
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph-gold-gamma.vercel.app/graph?username=pragyee2024&bg_color=00000000&color=ea7689&line=ea7689&point=c9d1d9&area=true&hide_border=true" alt="activity graph" />
-</p>
-
 ### 💭 Dev Quote
 
 <p align="center">
