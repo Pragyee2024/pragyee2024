@@ -40,8 +40,12 @@
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
 </p>
 
-### 📈 Contribution Graph
+### 🐍 Contribution Graph
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pragyee2024/pragyee2024/output/github-snake-dark.svg" />
+  <img alt="snake animation" src="https://raw.githubusercontent.com/pragyee2024/pragyee2024/output/github-snake.svg" />
+</picture>
 
 ### 📊 GitHub Stats
 
