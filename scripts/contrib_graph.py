@@ -18,7 +18,7 @@ contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"""
 
 
 def fetch_days():
-    if os.environ.get("MOCK"):  # offline preview with fake data
+    if os.environ.get("MOCK"):  
         import random
         random.seed(11)
         today = dt.date.today()
@@ -47,7 +47,7 @@ def smooth_path(pts, lo, hi):
     """Gentle curve through the points; control points are clamped so the
     line never dips below zero or above the top of the chart."""
     clamp = lambda y: max(lo, min(hi, y))
-    k = 6.0  # higher = gentler curve
+    k = 6.0  
     d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
     for i in range(len(pts) - 1):
         p0 = pts[i - 1] if i else pts[i]
@@ -67,8 +67,11 @@ def build(days):
     L, R, T, B = 78, 34, 36, 78
     base, top = H - B, T
     peak = max(counts)
-    step = max(1, -(-max(peak, 4) // 4))
-    ymax = step * 4
+    step = int(os.environ.get("Y_STEP", "0"))
+    if step <= 0:
+        step = next(s for s in (2, 5, 10, 20, 50, 100, 200, 500)
+                    if max(peak, 1) / s <= 12)
+    ymax = max(2, -(-peak // step)) * step
     xs = lambda i: L + i * (W - L - R) / max(1, len(days) - 1)
     ys = lambda v: base - (v / ymax) * (base - top)
     pts = [(xs(i), ys(v)) for i, v in enumerate(counts)]
@@ -77,7 +80,7 @@ def build(days):
     area = f"{line} L{pts[-1][0]:.1f},{base} L{pts[0][0]:.1f},{base} Z"
 
     grid = ""
-    for k in range(5):
+    for k in range(ymax // step + 1):
         v = step * k
         y = ys(v)
         grid += (f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
